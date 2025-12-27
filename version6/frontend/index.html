@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYCU 小精靈 - 校園查詢系統</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="map"></div>
+
+<div id="bottom-panel">
+    <div id="button-row">
+        <button class="tab-btn" onclick="switchTab('event')">活動查詢</button>
+        <button class="tab-btn" onclick="switchTab('course')">課程查詢</button>
+        <button class="tab-btn" onclick="switchTab('building')">建築查詢</button>
+        <button class="tab-btn" onclick="switchTab('navigation')">大樓導航</button>
+        <button class="tab-btn" onclick="switchTab('crud')">活動管理</button>
+    </div>
+
+    <div id="content-area">
+        <!-- 活動查詢 -->
+        <div id="event-panel" class="panel-content">
+            <label>關鍵字</label>
+            <input id="event-keyword" placeholder="搜尋活動標題">
+            <label>地點</label>
+            <input id="event-location" placeholder="或在地圖上點擊建築">
+            <button class="action-btn" onclick="searchEvent()">查詢活動</button>
+            <div class="help-text">💡 提示：點擊地圖上的建築圖標可直接查詢該建築的活動</div>
+            <div id="result-display"></div>
+        </div>
+
+        <!-- 課程查詢 -->
+        <div id="course-panel" class="panel-content">
+            <label>教授姓名</label>
+            <input id="prof-name" placeholder="例如：王">
+            <label>學期</label>
+            <select id="semester">
+                <option value="">請選擇學期</option>
+            </select>
+            <label>系所</label>
+            <input id="department" placeholder="例如：資訊工程">
+            <button class="action-btn" onclick="searchCourse()">查詢課程</button>
+            <div class="help-text">💡 可同時使用多個條件進行精確查詢</div>
+            <div id="result-display"></div>
+        </div>
+
+        <!-- 建築查詢 -->
+        <div id="building-panel" class="panel-content">
+            <label>建築名稱</label>
+            <input id="building-name" placeholder="或在地圖上點擊建築">
+            <button class="action-btn" onclick="searchBuilding()">查詢系所</button>
+            <div class="help-text">💡 提示：點擊地圖上的建築圖標可直接查詢該建築的系所</div>
+            <div id="result-display"></div>
+        </div>
+
+        <!-- 大樓導航 -->
+        <div id="navigation-panel" class="panel-content">
+            <label>起點建築</label>
+            <input id="start-building" placeholder="例如：工四館、工四、工程四館">
+            <label>終點建築</label>
+            <input id="end-building" placeholder="例如：科三館、科三、科學三館">
+            <button class="action-btn" onclick="navigateBuildings()">開始導航</button>
+            <div class="help-text">🚶 使用 Dijkstra 演算法計算大樓間最短路徑<br>💡 支援簡稱：工一、工二、科一、科二、綜一等</div>
+            <div id="result-display"></div>
+        </div>
+
+        <!-- 活動管理 CRUD -->
+        <div id="crud-panel" class="panel-content">
+            <div class="crud-tabs">
+                <button class="crud-tab active" onclick="switchCrudTab('view')">查看所有活動</button>
+                <button class="crud-tab" onclick="switchCrudTab('add')">新增活動</button>
+            </div>
+
+            <!-- 查看活動列表 -->
+            <div id="crud-view" class="crud-content active">
+                <button class="action-btn" onclick="loadAllEvents()">🔄 重新載入</button>
+                <div id="crud-list"></div>
+            </div>
+
+            <!-- 新增/編輯活動 -->
+            <div id="crud-add" class="crud-content">
+                <input type="hidden" id="edit-event-id">
+                
+                <label>活動標題 *</label>
+                <input id="crud-title" placeholder="例如：AI 研討會">
+
+                <label>時間 *</label>
+                <input id="crud-time" placeholder="例如：2025/01/15 14:00-16:00">
+
+                <label>地點 *</label>
+                <input id="crud-location" placeholder="例如：工程四館 101">
+
+                <label>連結（選填）</label>
+                <input id="crud-link" placeholder="活動網址">
+
+                <button class="action-btn" onclick="saveEvent()">💾 儲存活動</button>
+                <button class="action-btn secondary" onclick="cancelEdit()">❌ 取消</button>
+                <div id="crud-message"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
